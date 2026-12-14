@@ -3,7 +3,7 @@ import json
 import os
 import subprocess
 
-HOST = ""
+HOST = "" #Server Address
 PORT = 9001
 
 
