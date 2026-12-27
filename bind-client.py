@@ -4,7 +4,7 @@ import os
 import subprocess
 from datetime import datetime
 
-HOST = "10.186.0.51"
+HOST = ""
 PORT = 9001
 CONNECT_TIMEOUT = 5.0
 MAX_LINE = 1024 * 1024  # 1 MiB safety cap
