@@ -13,7 +13,7 @@ HOST = "10.186.0.51"
 PORT = 9001
 CONNECT_TIMEOUT = 5.0
 MAX_LINE = 1024 * 1024  # 1 MiB safety cap
-MIN_PYTHON = (3, 8)
+MIN_PYTHON = (3, 14)
 
 
 def check_environment():
