@@ -16,7 +16,6 @@ jobs:
   clamav:
     name: ClamAV Scan
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -27,7 +26,10 @@ jobs:
           sudo apt-get install -y clamav
 
       - name: Update malware definitions
-        run: sudo freshclam
+        run: |
+          # Stop the freshclam daemon first so the manual update can take the DB lock.
+          sudo systemctl stop clamav-freshclam || true
+          sudo freshclam
 
       - name: Scan repository
         run: |
@@ -37,7 +39,6 @@ jobs:
   gitleaks:
     name: Gitleaks Scan
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -52,7 +53,6 @@ jobs:
   bandit:
     name: Bandit Scan
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -67,3 +67,23 @@ jobs:
 
       - name: Scan Python source code
         run: bandit -r . -x ./.git,./.venv
+
+  pip-audit:
+    name: Dependency Audit (pip-audit)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install declared dependencies and pip-audit
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "cryptography>=51.0.1" pip-audit
+
+      - name: Audit installed dependencies for known vulnerabilities
+        run: pip-audit

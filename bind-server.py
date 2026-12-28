@@ -10,7 +10,7 @@ HOST = "0.0.0.0"
 PORT = 9001
 CLIENT_TIMEOUT = 60.0   
 MAX_LINE = 1024 * 1024  
-MIN_PYTHON = (3, 8)
+MIN_PYTHON = (3, 14)
 
 
 def check_environment():

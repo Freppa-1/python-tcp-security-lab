@@ -78,7 +78,7 @@ flowchart TD
 
 ## Systemkrav
 
-- Python **3.8+** (skriptet verifierar versionen och avbryter med tydligt fel om den är för gammal)
+- Python **3.14** (pinnad via `.python-version`/uv; skriptet verifierar versionen och avbryter med tydligt fel om den är för gammal)
 - Endast Pythons standardbibliotek krävs för att köra klient och server
 - Körs i en **auktoriserad, isolerad labbmiljö** (se `VISION.md`)
 
