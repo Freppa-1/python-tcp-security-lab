@@ -1,6 +1,7 @@
 import argparse
 import socket
 import json
+import platform
 import sys
 
 __version__ = "1.0.0"
@@ -9,6 +10,17 @@ HOST = "0.0.0.0"
 PORT = 9001
 CLIENT_TIMEOUT = 60.0   
 MAX_LINE = 1024 * 1024  
+MIN_PYTHON = (3, 8)
+
+
+def check_environment():
+    """Verify the runtime environment; exit with a clear message and non-zero
+    exit code instead of crashing later."""
+    if sys.version_info < MIN_PYTHON:
+        sys.exit(
+            f"[ERROR] Kraver Python {MIN_PYTHON[0]}.{MIN_PYTHON[1]}+, "
+            f"kor {platform.python_version()}."
+        )
 
 
 def build_request():
@@ -90,14 +102,17 @@ def start_server():
                     conn, address = s.accept()
                 except KeyboardInterrupt:
                     print("\nServer stopped.")
-                    return
+                    return 0
                 handle_client(conn, address)
                 print("Ready for next client...")
+        return 0
 
     except KeyboardInterrupt:
         print("\nServer stopped.")
+        return 0
     except OSError as e:
         print(f"Error: {e}", file=sys.stderr)
+        return 1
 
 
 def build_parser():
@@ -124,8 +139,8 @@ def build_parser():
 
 def main(argv=None):
     build_parser().parse_args(argv)
-    start_server()
-    return 0
+    check_environment()
+    return start_server() or 0
 
 
 if __name__ == "__main__":
